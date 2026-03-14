@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>단어 학습 퀴즈 - 4지선다</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1><i class="fas fa-brain"></i> 단어 학습 퀴즈</h1>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 5</span>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="main-content">
+            <!-- 시작 화면 -->
+            <div id="startScreen" class="screen">
+                <div class="start-content">
+                    <h2>단어 학습을 시작하세요!</h2>
+                    <p>한 세션에 5개의 단어를 학습합니다.</p>
+                    <div class="session-info">
+                        <div class="info-item">
+                            <i class="fas fa-list"></i>
+                            <span>총 <strong id="totalWordsCount">0</strong>개 단어</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>예상 시간: 3-5분</span>
+                        </div>
+                    </div>
+                    <div class="controls" style="margin-top: 30px;">
+                        <div class="filter-group">
+                            <label for="difficultyFilter">난이도:</label>
+                            <select id="difficultyFilter">
+                                <option value="">전체</option>
+                                <option value="easy">쉬움</option>
+                                <option value="medium">보통</option>
+                                <option value="hard">어려움</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="categoryFilter">카테고리:</label>
+                            <select id="categoryFilter">
+                                <option value="">전체</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="startQuizBtn" class="btn btn-primary btn-large">
+                        <i class="fas fa-play"></i> 학습 시작
+                    </button>
+                </div>
+            </div>
+
+            <!-- 퀴즈 화면 -->
+            <div id="quizScreen" class="screen" style="display: none;">
+                <div class="quiz-header">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timerText">00:00</span>
+                    </div>
+                    <div class="question-counter">
+                        <span id="currentQuestion">1</span> / 5
+                    </div>
+                </div>
+
+                <div class="quiz-container">
+                    <!-- 단어 표시 -->
+                    <div class="word-card">
+                        <div class="word-display" id="wordDisplay">
+                            단어를 불러오는 중...
+                        </div>
+                        <div class="word-info">
+                            <span class="difficulty-badge" id="difficultyBadge"></span>
+                            <span class="category-badge" id="categoryBadge"></span>
+                        </div>
+                    </div>
+
+                    <!-- 질문 -->
+                    <div class="question-text">
+                        <h3>이 단어의 의미는?</h3>
+                    </div>
+
+                    <!-- 보기 버튼들 -->
+                    <div class="options-container" id="optionsContainer">
+                        <button class="option-btn" data-option="0">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">보기 1</span>
+                        </button>
+                        <button class="option-btn" data-option="1">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">보기 2</span>
+                        </button>
+                        <button class="option-btn" data-option="2">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">보기 3</span>
+                        </button>
+                        <button class="option-btn" data-option="3">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">보기 4</span>
+                        </button>
+                    </div>
+
+                    <!-- 다음 버튼 -->
+                    <div class="quiz-actions">
+                        <button id="nextBtn" class="btn btn-primary" disabled>
+                            다음 문제 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 결과 화면 -->
+            <div id="resultScreen" class="screen" style="display: none;">
+                <div class="result-content">
+                    <h2>학습 완료!</h2>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scoreText">0</span>
+                            <small>점</small>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-item">
+                                <span class="score-label">정답</span>
+                                <span class="score-value" id="correctCount">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">오답</span>
+                                <span class="score-value" id="incorrectCount">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">정답률</span>
+                                <span class="score-value" id="accuracyText">0%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="score-label">소요 시간</span>
+                                <span class="score-value" id="durationText">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="reviewBtn" class="btn btn-secondary">
+                            <i class="fas fa-eye"></i> 오답 보기
+                        </button>
+                        <button id="restartBtn" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> 다시 학습
+                        </button>
+                        <button id="historyBtn" class="btn btn-secondary">
+                            <i class="fas fa-history"></i> 기록 보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 기록 화면 -->
+            <div id="historyScreen" class="screen" style="display: none;">
+                <div class="history-content">
+                    <h2>학습 기록</h2>
+                    <div id="historyList" class="history-list">
+                        <!-- 기록 목록이 여기에 표시됩니다 -->
+                    </div>
+                    <button id="backToStartBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 뒤로
+                    </button>
+                </div>
+            </div>
+
+            <!-- 오답 보기 화면 -->
+            <div id="reviewScreen" class="screen" style="display: none;">
+                <div class="review-content">
+                    <h2>오답 보기</h2>
+                    <div id="reviewList" class="review-list">
+                        <!-- 오답 목록이 여기에 표시됩니다 -->
+                    </div>
+                    <button id="backFromReviewBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 뒤로
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 로딩 화면 -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>단어 데이터를 불러오는 중...</p>
+        </div>
+
+        <!-- 오류 메시지 -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorText">오류가 발생했습니다.</p>
+            <button id="retryBtn" class="btn btn-primary">다시 시도</button>
+        </div>
+    </div>
+
+    <script src="js/quiz.js"></script>
+</body>
+</html>
